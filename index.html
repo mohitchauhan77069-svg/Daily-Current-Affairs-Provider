@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12294b">
+<title>Daily Current Affairs AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#"><span class="brand-icon">DA</span><span>Daily Current Affairs <b>AI</b><small>Learn today. Lead tomorrow.</small></span></a>
+ <div class="top-actions"><select id="language" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option></select><button id="authButton" class="outline">Login</button></div>
+</header>
+<nav class="nav" id="nav">
+ <button class="nav-item active" data-category="all">मुख्य पृष्ठ</button>
+ <button class="nav-item" data-category="national">राष्ट्रीय</button>
+ <button class="nav-item" data-category="international">अंतरराष्ट्रीय</button>
+ <button class="nav-item" data-category="economy">अर्थव्यवस्था</button>
+ <button class="nav-item" data-category="science">विज्ञान</button>
+ <button class="nav-item" data-category="sports">खेल</button>
+ <button class="nav-item" data-category="education">शिक्षा</button>
+ <button class="nav-item" data-category="awards">पुरस्कार</button>
+ <button id="bookmarksNav" class="nav-item">Saved</button>
+ <button id="quizNav" class="nav-item">Daily Quiz</button>
+</nav>
+<main>
+ <section class="hero">
+  <div><span class="eyebrow">YOUR DAILY EXAM COMPANION</span><h1 id="heroTitle">आज के करेंट अफेयर्स</h1><p id="heroText">भारत और दुनिया की महत्वपूर्ण खबरें, एक ही जगह।</p>
+  <div class="hero-meta"><span id="today"></span><span id="updated">समाचार लोड हो रहे हैं…</span></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="orbit">✦</div><div class="book">📖</div><div class="mini-card">DAILY<br>GK + CA</div></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><strong id="newsCount">—</strong><span id="newsCountLabel">आज के लेख</span></div>
+  <div class="stat"><strong>7+</strong><span>Exam categories</span></div>
+  <div class="stat"><strong>2</strong><span>Languages</span></div>
+  <div class="stat"><strong>24×7</strong><span>Study anywhere</span></div>
+ </section>
+ <section id="newsSection">
+  <div class="section-head"><div><span class="eyebrow">STAY INFORMED</span><h2 id="sectionTitle">Latest Current Affairs</h2></div><button id="refreshButton" class="outline">↻ Refresh</button></div>
+  <div class="toolbar"><input id="searchInput" type="search" placeholder="खबर खोजें / Search news…"><select id="sortSelect"><option value="new">Latest first</option><option value="old">Oldest first</option></select></div>
+  <p id="status" class="status" aria-live="polite">समाचार लोड हो रहे हैं…</p>
+  <div id="newsGrid" class="news-grid"></div>
+ </section>
+ <section id="quizSection" class="panel hidden">
+  <div class="section-head"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h2>Daily Practice Quiz</h2></div><button id="loadQuiz" class="outline">New quiz</button></div>
+  <p class="muted">हर प्रश्न का एक सही उत्तर चुनें। / Choose one answer per question.</p>
+  <div id="quizContent"></div><button id="submitQuiz" class="primary hidden">Submit answers</button><div id="quizResult"></div>
+ </section>
+ <section id="savedSection" class="panel hidden"><div class="section-head"><h2>Saved Articles</h2><button id="closeSaved" class="outline">Back to news</button></div><div id="savedList"></div></section>
+ <section class="exam-strip"><div><span class="eyebrow">PREPARE SMARTER</span><h2>One platform. Every competitive exam.</h2><p>UPSC · State PSC · SSC · Banking · Railway · Defence · Teaching</p></div><span class="target-icon">🎯</span></section>
+ <section id="historySection" class="panel hidden"><h2>Quiz History</h2><div id="historyList"></div></section>
+</main>
+<footer><b>Daily Current Affairs AI</b><p>News content belongs to its original publishers. Verify important facts from official sources before exams.</p><p>© <span id="year"></span> Daily Current Affairs AI</p></footer>
+
+<dialog id="authDialog">
+ <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="Close">×</button></form>
+ <h2 id="authTitle">Welcome back</h2><p class="muted">Sign in or create your free study account.</p>
+ <div class="auth-tabs"><button id="loginTab" class="active">Login</button><button id="registerTab">Register</button></div>
+ <form id="authForm">
+  <label id="nameLabel" class="hidden">Name<input id="authName" autocomplete="name"></label>
+  <label>Email<input id="authEmail" type="email" required autocomplete="email"></label>
+  <label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></label>
+  <button class="primary full" type="submit" id="authSubmit">Login</button>
+ </form><p id="authMessage" class="status"></p>
+</dialog>
+<dialog id="summaryDialog"><form method="dialog" class="dialog-close"><button class="icon-button">×</button></form><span class="eyebrow">AI STUDY NOTES</span><h2>AI News Summary</h2><div id="summaryContent" class="summary-content"></div></dialog>
+<script src="app.js"></script>
+</body></html>
